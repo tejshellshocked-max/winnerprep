@@ -13,11 +13,13 @@
 
 /* COLORS: change these to restyle the whole page */
 :root{
-  --bg:#0C110E; --panel:#131A16; --hover:#18211C;
-  --text:#F1F4EE; --muted:#A3AFA6;
-  --line:#26302A; --line-strong:#435047;
-  --accent:#F2B84B; --accent-soft:rgba(242,184,75,.14);
+  --bg:#000; --panel:#0B0B0B; --hover:#161616;
+  --text:#FFF; --muted:#A6A6A6;
+  --line:#262626; --line-strong:#525252;
+  --accent:#FFF; --accent-soft:rgba(255,255,255,.1);
+  --good:#5BD08F; --bad:#FF7B72; /* used only for right and wrong answers */
   --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:dark;
 }
 
 /* BASICS */
@@ -38,7 +40,7 @@ svg.solid{fill:currentColor;stroke:none}
 .mobile{display:none}
 
 /* TOP BAR */
-.nav{position:sticky;top:0;z-index:10;background:rgba(12,17,14,.82);backdrop-filter:saturate(1.4) blur(12px)}
+.nav{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:6px;height:64px}
 .logo{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:600;font-size:18.5px;letter-spacing:-.015em}
 .logo span span{font-weight:400}
@@ -49,51 +51,17 @@ svg.solid{fill:currentColor;stroke:none}
 .nav-signin{min-height:44px;padding:0 16px;margin-left:6px;border:1px solid var(--line-strong);border-radius:10px;background:none;font-size:14.5px;font-weight:600}
 .nav-signin:hover{border-color:var(--muted)}
 
-/* HERO */
-.hero{position:relative;isolation:isolate}
-.hero::before{content:"";position:absolute;z-index:-1;inset:-64px 0 auto;height:860px;pointer-events:none;background:
-  radial-gradient(28% 34% at 72% 30%,rgba(242,184,75,.13),transparent 70%),
-  radial-gradient(24% 30% at 88% 56%,rgba(76,175,130,.16),transparent 70%),
-  radial-gradient(30% 30% at 16% 18%,rgba(76,175,130,.16),transparent 70%),
-  radial-gradient(16% 20% at 58% 70%,rgba(242,184,75,.10),transparent 70%)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-top:56px;padding-bottom:24px}
-.copy{position:relative;min-width:0}
 h1{font-size:clamp(40px,4.6vw,64px);line-height:1.02;font-weight:700;letter-spacing:-.04em;text-wrap:balance}
 .sub{color:var(--muted);font-size:20px;line-height:1.45;margin:22px 0 30px;text-wrap:balance}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
-.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:0 30px;border:1px solid var(--accent);border-radius:999px;background:var(--accent);color:var(--bg);font-size:18px;font-weight:700;line-height:1.2;box-shadow:0 10px 30px -12px rgba(242,184,75,.55);transition:.15s}
-.cta:hover{background:#FFCB6B}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:0 30px;border:1px solid var(--accent);border-radius:999px;background:var(--accent);color:var(--bg);font-size:18px;font-weight:700;line-height:1.2;transition:.15s}
+.cta:hover{background:#D9D9D9}
 .cta:active{transform:scale(.97)}
-.cta:hover .arrow,.try:hover .arrow,.feature:hover .arrow{transform:translateX(3px)}
+.cta:hover .arrow{transform:translateX(3px)}
 .text-btn{min-height:44px;padding:10px 2px;border:0;background:none;font-weight:600;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:4px}
 .text-btn:hover{text-decoration-color:currentColor}
 
-/* SCROLLING PILLS */
-.carousel{display:flex;align-items:center;gap:8px;margin-top:28px;max-width:620px}
-.window{flex:1;min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
-.track{display:flex;width:max-content;animation:slide 34s linear infinite}
-.track ul{display:flex}
-.paused .track,.window:hover .track{animation-play-state:paused}
-@keyframes slide{to{transform:translateX(-50%)}}
-.pill{display:flex;align-items:center;gap:8px;height:40px;margin-right:10px;padding:0 16px;border-radius:999px;font-weight:700;white-space:nowrap;color:var(--c);
-  background:color-mix(in srgb,var(--c) 13%,transparent);border:1px solid color-mix(in srgb,var(--c) 38%,transparent)}
-.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
-.pause{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--line-strong);background:var(--bg)}
-.pause:hover{border-color:var(--muted)}
-.pause svg{width:14px;height:14px}
-.pause .play,.paused .pause .bars{display:none}
-.paused .pause .play{display:block}
-
-/* PHONES */
-.phone{overflow:hidden;border:1px solid var(--line-strong);border-radius:38px;background:var(--panel);box-shadow:0 30px 70px -30px rgba(0,0,0,.9),0 0 0 6px rgba(255,255,255,.04)}
-.phone img,.phone video{width:100%;height:auto}
-.clip{position:relative;justify-self:center;width:300px}
-.clip .phone{aspect-ratio:480/942}
-.clip{scroll-margin-top:80px}
-#cards,#graders{scroll-margin-top:90px}
 .text-btn{display:inline-flex;align-items:center}
-.clip .pause{position:absolute;right:14px;bottom:56px;background:rgba(10,11,18,.78);border-color:rgba(255,255,255,.35)}
-.clip figcaption{margin-top:16px;text-align:center;font-weight:600;font-size:17px}
 
 /* SEARCH, NUMBERS, DUEL */
 section.block{padding-top:clamp(96px,11vw,144px)}
@@ -110,51 +78,10 @@ section.proof{padding-top:90px}
 .hits{display:grid;gap:8px;margin-top:10px}
 .hits a[href]:hover{border-color:var(--accent)}
 .hits a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--hover);font-weight:600;line-height:1.35}
-.hits b{display:block;font-size:12.5px;color:var(--c)}
-.numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.numbers li{display:grid;gap:6px;padding:24px clamp(12px,1.5vw,20px)}
-.numbers b{font-size:clamp(28px,2.4vw,36px);line-height:1;letter-spacing:-.045em;color:var(--c)}
-.numbers span{font-size:clamp(14px,1.25vw,16px);font-weight:500;color:var(--muted)}
-.note{margin-top:35px;color:var(--muted);font-size:clamp(14px,1.25vw,16px)}
-.duel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;padding:40px 28px;text-align:center}
-.players{display:flex;align-items:center;gap:clamp(16px,3vw,32px)}
-.player{display:grid;justify-items:center;gap:12px;color:var(--c)}
-.avatar{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:color-mix(in srgb,var(--c) 14%,transparent);box-shadow:inset 0 0 0 1.5px var(--c)}
-.avatar svg{width:34px;height:34px}
-.player b{font-size:40px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.versus{position:relative;display:grid;place-items:center;width:88px;height:88px;margin-bottom:52px;font-size:20px;font-weight:700;letter-spacing:.02em}
-.versus svg{position:absolute;inset:0;transform:rotate(-90deg);stroke-width:4}
-.versus circle{stroke:var(--line-strong)}
-.versus .timer{stroke:var(--accent);stroke-dasharray:100;stroke-dashoffset:30;transition:stroke-dashoffset 1.3s var(--ease)}
-.waiting .timer{stroke-dashoffset:0;transition:none}
-.duel figcaption b{display:block;font-size:clamp(24px,2.4vw,30px);line-height:1.15;letter-spacing:-.02em;margin-bottom:8px}
-.duel figcaption{color:var(--muted);font-size:17px;line-height:1.45}
-.duel figcaption b{color:var(--text)}
-
+.hits b{display:block;font-size:12.5px;color:var(--muted)}
 /* FEATURE ROWS */
-h2{font-size:clamp(32px,4.4vw,56px);line-height:1.06;font-weight:700;letter-spacing:-.035em;text-align:center;text-wrap:balance}
-.features{display:grid;gap:clamp(72px,9vw,128px);margin-top:clamp(56px,7vw,96px)}
-.feature{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:clamp(40px,7vw,104px)}
-.feature .phone{justify-self:end;width:280px;aspect-ratio:480/936}
-.feature div:last-child{max-width:24rem}
-.feature:nth-child(even) .phone{order:2;justify-self:start}
-.feature:nth-child(even) div:last-child{justify-self:end;width:100%}
-.feature h3{font-size:clamp(28px,3vw,40px);line-height:1.1;letter-spacing:-.03em}
-.feature h3 a{display:inline-flex;align-items:center;gap:10px}
-.feature h3 a::after{content:"";position:absolute;inset:0}
-.feature h3 .arrow{width:24px;height:24px;color:var(--accent)}
-.feature p{margin-top:14px;color:var(--muted);font-size:clamp(17px,1.5vw,20px);line-height:1.5;text-wrap:pretty}
-.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:960px;margin:clamp(80px,10vw,136px) auto 0;padding-top:32px;border-top:1px solid var(--line)}
-.more a{display:flex;align-items:center;gap:14px;min-height:64px;margin:0 -12px;padding:10px 12px;border-radius:14px;color:var(--muted);font-size:14.5px;line-height:1.4}
-.more a:hover{background:var(--hover)}
-.more b{display:block;color:var(--text);font-size:17px;font-weight:600;line-height:1.3}
-.icon{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
-.icon svg{width:22px;height:22px}
-
+h2{font-size:clamp(32px,4.4vw,56px);line-height:1.06;font-weight:700;letter-spacing:-.035em;text-wrap:balance}
 /* ENDING AND FOOTER */
-.end .wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
-.end p{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 28px;font-size:15px}
-.try{display:flex;align-items:center;gap:6px;min-height:44px;font-weight:600;color:var(--accent)}
 footer{margin-top:clamp(96px,11vw,144px);border-top:1px solid var(--line);color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding-top:22px;padding-bottom:26px}
 footer svg{width:20px;height:16px}
@@ -172,8 +99,12 @@ footer p{flex-basis:100%;font-size:12px}
 .choice{width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--line-strong);border-radius:12px;background:var(--hover);font-size:14px;font-weight:500;text-align:left}
 button.choice:not(:disabled):hover{border-color:var(--accent)}
 .choice:disabled{cursor:default;color:var(--muted)}
-.choice.right{border-color:#4CAF82;background:rgba(76,175,130,.2);color:var(--text)}
-.choice.wrong{border-color:#E5786D;background:rgba(229,120,109,.18);color:var(--text)}
+.choice.right,.choice.wrong{position:relative;padding-right:40px;color:var(--text)}
+.choice.right::after,.choice.wrong::after{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-weight:700}
+.choice.right{border-color:#FFF;background:var(--hover)}
+.choice.right::after{content:"\2713";color:var(--good)}
+.choice.wrong{border-style:dashed;background:none}
+.choice.wrong::after{content:"\2715";color:var(--bad)}
 .next{margin-top:auto;min-height:46px;border:0;border-radius:12px;background:var(--accent);color:var(--bg);font-weight:700}
 .flip{flex:1;position:relative;z-index:1;display:grid;place-content:center;gap:12px;padding:20px;border:0;border-radius:20px;background:var(--accent);color:var(--bg);text-align:center;font-size:17px;line-height:1.4}
 .flip b{font-size:25px;line-height:1.15}
@@ -181,7 +112,6 @@ button.choice:not(:disabled):hover{border-color:var(--accent)}
 .screen .next{position:relative;z-index:1}
 .tip{padding:12px 14px;border-radius:12px;background:var(--hover)}
 .soon{padding:3px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-size:13px;letter-spacing:0;font-weight:600}
-.feature h3{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 
 /* GRADERS */
 #grader{scroll-margin-top:70px}
@@ -191,8 +121,11 @@ button.choice:not(:disabled):hover{border-color:var(--accent)}
 .report{display:grid;gap:8px}
 .report li{padding:10px 14px;border-radius:12px;background:var(--hover);font-size:15px}
 .report b{display:inline-block;min-width:48px}
-.report .r-good b{color:#6CCB9C}.report .r-bad b{color:#E5786D}.report .r-note b{color:var(--accent)}
+.report .r-good b{color:var(--good)}.report .r-bad b{color:var(--bad)}.report .r-note b{color:var(--accent)}
 .filecheck{margin-bottom:20px}
+.step{margin:32px 0 10px;font-size:20px}
+.ai{margin:0 0 20px!important}
+.ai .cta{min-height:48px;font-size:16px;padding:0 22px}
 .rubric{list-style:none;padding:0;display:grid;gap:10px}
 .rubric li{padding:16px 18px;border-radius:14px}
 .rubric p{margin:4px 0 12px;color:var(--muted);font-size:15px}
@@ -254,7 +187,7 @@ button.choice:not(:disabled):hover{border-color:var(--accent)}
 .review{display:grid;gap:10px}
 .review div{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--hover)}
 .review p{margin:4px 0 0!important;font-size:14.5px!important;color:var(--muted)}
-.review .bad{color:#E5786D}.review .good{color:#6CCB9C}
+.review .bad{color:var(--bad)}.review .good{color:var(--good)}
 .tablewrap{overflow-x:auto}
 .blue{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
 .blue th,.blue td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
@@ -265,19 +198,15 @@ button.choice:not(:disabled):hover{border-color:var(--accent)}
 .pair .choice{text-align:center}
 .quizbox.cardbox .screen{min-height:340px}
 .phead{margin:32px 0 12px;font-size:20px}
-#practice .lead+.options{margin-top:28px}
-#practice .lead{max-width:720px;margin-inline:auto}
-#practice .short{display:none}
-@media(max-width:640px){#practice .long{display:none}#practice .short{display:inline}#practice .blue{font-size:13.5px}#practice .blue th,#practice .blue td{padding:9px 5px}#practice .blue thead th{font-size:12px}#practice .blue td:last-child span{display:none}}
 #pQuiz .big{font-size:44px;line-height:1}
 .official{margin-top:40px;color:var(--muted);font-size:14.5px}
 .official a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:640px){.facts{grid-template-columns:1fr}.play{padding:20px}}
 
 /* DECA EVENT LIST */
-#deca{scroll-margin-top:-40px}
-.lead{margin-top:14px;text-align:center;color:var(--muted);font-size:18px}
-.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:32px 0 24px}
+#deca,#practice,#graders,#cards{scroll-margin-top:64px}
+.lead{margin-top:14px;max-width:640px;color:var(--muted);font-size:18px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 24px}
 .filters button{min-height:44px;padding:0 16px;border:1px solid var(--line-strong);border-radius:999px;background:none;font-size:14.5px;font-weight:600}
 .filters button:hover{border-color:var(--accent)}
 .filters [aria-pressed=true]{border-color:var(--accent);background:var(--accent);color:var(--bg)}
@@ -294,53 +223,47 @@ button.choice:not(:disabled):hover{border-color:var(--accent)}
 @media(max-width:900px){.eventlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.eventlist{grid-template-columns:1fr}.filters{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin-inline:-20px;padding:2px 20px 10px}.filters button{flex:none}}
 @media(max-width:900px){
-  .hero .wrap{grid-template-columns:1fr;gap:40px;padding-top:32px}
-  .proof-grid{grid-template-columns:1fr}
+  .top,.practice-grid,.twoup{grid-template-columns:1fr!important}
+  .subjects{position:static!important}
 }
 /* PHONES */
 @media(max-width:767px){
   .wrap{padding:0 20px}
-  .desktop{display:none!important}
-  .mobile{display:block}
-  .nav{position:relative;background:var(--bg);backdrop-filter:none}
-  .nav .wrap{height:56px;gap:0;padding:0 16px;justify-content:flex-end}
-  .nav .logo,.links{display:none}
-  .nav-link{order:3;justify-content:center;width:44px;padding:0;margin-right:-10px;color:#fff}
-  .nav-link svg{width:22px;height:22px}
-  .nav-signin{border:0;margin:0;padding:0 8px;font-size:15px;text-decoration:underline;text-underline-offset:3px}
-  .hero{overflow-x:clip}
-  .hero::before{display:none}
-  .hero .wrap{display:block;padding-top:0;padding-bottom:0}
-  .copy{display:flex;flex-direction:column;min-height:calc(100svh - 56px);padding:0 8px 20px;isolation:isolate}
-  .copy::before{content:"";position:absolute;z-index:-1;inset:0 -16px;background:radial-gradient(72% 34% at 50% 44%,color-mix(in srgb,var(--glow,#4CAF82) 20%,transparent),transparent 72%)}
-  .brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:auto;padding-top:24px;font-weight:600;font-size:30px;letter-spacing:-.02em}
-  .brand span span{font-weight:400}
-  .brand svg{width:38px;height:38px}
-  h1{font-size:22px;line-height:30px;font-weight:600;letter-spacing:0;text-align:center;margin:16px auto auto}
-  .rotator{display:block;transition:opacity .25s,transform .25s}
-  .rotator.out{opacity:0;transform:translateY(-10px)}
-  .stack{display:grid;gap:16px;justify-items:center}
-  .stack .cta{width:100%;min-height:54px;font-size:17px;font-weight:600;box-shadow:none}
-  .stack .text-btn{font-size:15px;padding:4px 2px}
-  .clip{width:min(272px,76vw);margin:44px auto 0}
-  .phone{border-radius:34px}
-  section.block,section.proof{padding-top:96px}
-  .duel{display:none}
-  .find{padding:24px 20px}
-  .numbers{gap:8px}
-  .numbers li{padding:20px 4px;border-radius:16px;text-align:center}
-  .numbers b{font-size:clamp(24px,6.8vw,34px)}
-  .numbers span{font-size:12.5px;line-height:1.3}
-  .features{gap:80px;margin-top:56px}
-  .feature{grid-template-columns:1fr;gap:32px;text-align:center}
-  .feature .phone,.feature:nth-child(even) .phone{order:0;justify-self:center;width:min(248px,66vw)}
-  .feature div:last-child,.feature:nth-child(even) div:last-child{justify-self:center}
-  .feature h3{font-size:28px;justify-content:center}
-  .feature p{margin-top:10px;font-size:17px}
-  .more{grid-template-columns:1fr;gap:4px;margin-top:88px;padding-top:24px}
-  .end .cta{width:100%}
-  footer{margin-top:96px}
+  .nav .wrap{height:auto;flex-wrap:wrap;gap:0;padding-top:8px}
+  .links{order:3;width:calc(100% + 40px);margin:0 -20px;padding:0 8px;overflow-x:auto;scrollbar-width:none}
+  .nav-link{flex:none;padding:0 12px}
+  #deca,#practice,#graders,#cards{scroll-margin-top:104px}
+  .top{padding-top:44px!important;padding-bottom:44px!important;gap:32px!important}
+  .find{padding:20px}
+  .subjects{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .subjects button{padding:12px;min-width:0}
+  .subjects b{font-size:14.5px;letter-spacing:-.01em}
+  .subjects button span{white-space:normal}
+  footer{margin-top:80px}
 }
+
+/* HOME PAGE */
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,6vw,88px);align-items:end;padding-top:clamp(56px,8vw,112px);padding-bottom:clamp(48px,6vw,80px)}
+.top h1{font-size:clamp(44px,7vw,92px);line-height:.98;letter-spacing:-.05em}
+.top .sub{max-width:34rem;margin:24px 0 0;font-size:19px}
+.find{margin:0}
+.home-block{padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(48px,6vw,80px);border-top:1px solid var(--line)}
+.practice-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:20px;align-items:start;margin-top:32px}
+.subjects{display:grid;gap:6px;position:sticky;top:84px}
+.subjects button{display:grid;gap:3px;width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:none;text-align:left;transition:.15s}
+.subjects button:hover{border-color:var(--line-strong);background:var(--hover)}
+.subjects b{font-size:16px;font-weight:600;line-height:1.3}
+.subjects span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.subjects i{display:block;height:3px;margin-top:5px;border-radius:9px;background:var(--line);overflow:hidden}
+.subjects i::before{content:"";display:block;height:100%;width:var(--done,0%);background:currentColor}
+.subjects [aria-pressed=true]{border-color:#FFF;background:#FFF;color:#000}
+.subjects [aria-pressed=true] span{color:#4D4D4D}
+.subjects [aria-pressed=true] i{background:#CFCFCF}
+#pClear{justify-self:start;color:var(--muted);font-size:14px}
+.twoup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px)}
+.twoup h2{font-size:clamp(28px,3vw,40px)}
+.twoup p{margin-top:12px;color:var(--muted);font-size:17px}
+.twoup .cardbox{margin-top:20px}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -353,82 +276,53 @@ button.choice:not(:disabled):hover{border-color:var(--accent)}
 </svg>
 
 <header class="nav"><div class="wrap">
-  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="var(--accent)" stroke="none"/><path d="M9 17l5 5 9-12" stroke="var(--bg)" stroke-width="3.6"/></svg><span data-name></span></a>
-  <nav class="links" aria-label="Main"><a class="nav-link" href="#events">Search</a><a class="nav-link" href="#deca">DECA events</a><a class="nav-link" href="#practice">Practice</a><a class="nav-link" href="#graders">Graders</a><a class="nav-link" href="#cards">Flashcards</a></nav>
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="#FFF" stroke="none"/><path d="M9 17l5 5 9-12" stroke="#000" stroke-width="3.6"/></svg><span data-name></span></a>
+  <nav class="links" aria-label="Main"><a class="nav-link" href="#practice">Practice</a><a class="nav-link" href="#deca">DECA events</a><a class="nav-link" href="#graders">Graders</a><a class="nav-link" href="#cards">Flashcards</a></nav>
 </div></header>
 
 <main id="top">
-<section class="hero"><div class="wrap">
-  <div class="copy">
-    <p class="brand mobile"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="var(--accent)" stroke="none"/><path d="M9 17l5 5 9-12" stroke="var(--bg)" stroke-width="3.6"/></svg><span data-name></span></p>
-    <h1><span class="desktop">Walk in ready. Walk out placing.</span><span class="mobile">Walk into <span class="rotator" id="rotator"></span> ready.</span></h1>
-    <div class="carousel desktop" id="carousel"><div class="window"><div class="track" id="track"></div></div>
-      <button class="pause" aria-label="Pause or play the organizations"><svg class="solid bars"><use href="#bars"/></svg><svg class="solid play"><use href="#play"/></svg></button></div>
-    <p class="sub desktop">Quick questions and flashcards for school competitions. Built by a student.</p>
-    <div class="actions desktop"><a class="cta" href="#quiz">Try a question <svg class="arrow"><use href="#arrow"/></svg></a><a class="text-btn" href="#events">Find your event</a></div>
-    <div class="mobile"><div class="stack"><a class="cta" href="#quiz">Try a question</a><a class="text-btn" href="#events">Find your event</a></div></div>
-  </div>
-  <figure class="clip" id="quiz"><div class="phone"><div class="screen" id="quizScreen"></div></div><figcaption>Go ahead, tap an answer.</figcaption></figure>
-</div></section>
-
-<section class="proof" id="events"><h2 class="sr">Find your event</h2><div class="wrap proof-grid">
+<section><div class="wrap top">
   <div>
-    <form class="card find" id="find" role="search">
-      <label for="q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Find your event</label>
-      <input id="q" type="search" placeholder="Try PMK or accounting" autocomplete="off"><p id="count" role="status" hidden></p><ul class="hits" id="hits" hidden></ul>
-    </form>
-    <ul class="numbers">
-      <li class="card" style="--c:#F2B84B"><b id="nEvents"></b><span>events</span></li>
-      <li class="card" style="--c:#4CAF82"><b id="nOrgs"></b><span>organizations</span></li>
-      <li class="card" style="--c:#E58F5B"><b id="nQuestions"></b><span>question versions</span></li>
-    </ul>
-    <p class="note"><span id="nWritten"></span> questions are written one by one. The rest come from patterns that change the business, the situation, and the numbers.</p>
+    <h1>Know it before the judge asks.</h1>
+    <p class="sub"><span id="nWritten"></span> original DECA practice questions, <span id="nDeca"></span> event guides, and score sheets for role-plays and papers. Free, with no account.</p>
   </div>
-  <figure class="card duel"><div class="players" id="players">
-      <div class="player" style="--c:#F2B84B"><span class="avatar"><svg><use href="#person"/></svg></span><b data-score="5">5</b></div>
-      <div class="versus"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28"/><circle class="timer" cx="32" cy="32" r="28" pathLength="100"/></svg>VS</div>
-      <div class="player" style="--c:#4CAF82"><span class="avatar"><svg><use href="#person"/></svg></span><b data-score="4">4</b></div>
-    </div><figcaption><b>Challenge a teammate</b>Same questions, one winner. Coming soon.</figcaption></figure>
+  <form class="card find" id="find" role="search">
+    <label for="q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Find your event</label>
+    <input id="q" type="search" placeholder="Try PMK or accounting" autocomplete="off"><p id="count" role="status" hidden></p><ul class="hits" id="hits" hidden></ul>
+  </form>
 </div></section>
 
-<section class="block" id="deca"><div class="wrap">
-  <h2>Every DECA event.</h2>
-  <p class="lead">All <span id="nDeca"></span> high school events for 2026-2027. Tap one to see how it works and practice for it.</p>
+<section class="home-block" id="practice"><div class="wrap">
+  <h2>Practice exams</h2>
+  <p class="lead">Pick a subject and take a round. Your scores and missed questions are saved on this device. This is unofficial DECA practice, not a real competition exam.</p>
+  <div class="practice-grid">
+    <div class="subjects" id="pSets" role="group" aria-label="Subject"></div>
+    <div>
+      <div class="options"><div role="group" aria-label="Mode"><button data-pkind="learn">Learn</button><button data-pkind="test">Test</button><button data-pkind="missed">Missed</button></div><div role="group" aria-label="Number of questions" id="pSizes"><button data-psize="10">10</button><button data-psize="25">25</button><button data-psize="999">All</button></div></div>
+      <p class="saved" id="pNote" style="margin-top:0"></p>
+      <div class="card quizbox"><div class="screen" id="pQuiz"></div></div>
+      <button class="text-btn" id="pClear">Clear my progress</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="home-block" id="deca"><div class="wrap">
+  <h2>DECA events</h2>
+  <p class="lead">Every high school event for 2026-2027. Tap one to see how it works and practice for it.</p>
   <div class="filters" id="filters" role="group" aria-label="Event type"></div>
   <ul class="eventlist" id="eventlist"></ul>
 </div></section>
 
-<section class="block" id="practice"><div class="wrap">
-  <h2>Practice exams.</h2>
-  <p class="lead">Pick a subject and take a round. Your scores and missed questions are saved on this device. This is unofficial DECA practice, not a real competition exam.</p>
-  <div class="options"><div role="group" aria-label="Subject" id="pSets"></div></div>
-  <div class="options"><div role="group" aria-label="Mode"><button data-pkind="learn">Learn</button><button data-pkind="test">Test</button><button data-pkind="missed">Missed</button></div><div role="group" aria-label="Number of questions" id="pSizes"><button data-psize="10">10</button><button data-psize="25">25</button><button data-psize="999">All</button></div></div>
-  <p class="saved" id="pNote" style="margin-top:0"></p>
-  <div class="card quizbox"><div class="screen" id="pQuiz"></div></div>
-  <h3 class="phead">Your progress</h3>
-  <div class="tablewrap"><table class="blue"><thead><tr><th>Subject</th><th>Answered</th><th>Right</th><th>Missed</th><th>Best test</th></tr></thead><tbody id="pTable"></tbody></table></div>
-  <button class="text-btn" id="pClear">Clear my progress</button>
+<section class="home-block"><div class="wrap twoup">
+  <div id="graders"><h2>Grade your work</h2><p>Score a role-play, paper, or pitch deck with DECA's points and see what to fix first.</p><select class="pickevent" id="pickEvent" aria-label="Choose an event to grade"><option value="">Choose your event</option></select></div>
+  <div id="cards"><h2>Flashcards</h2><p><span id="nCards"></span> cards in seven subjects. Tap one to flip it.</p><div class="card quizbox cardbox"><div class="screen" id="homeCards"></div></div></div>
 </div></section>
-
-<section class="block" id="tools"><div class="wrap">
-  <h2>Three ways to get better.</h2>
-  <ul class="features">
-    <li class="feature"><div class="phone"><div class="screen"><small>Accounting</small><strong>Which statement shows revenue and expenses?</strong><div class="choice">Balance sheet</div><div class="choice right">Income statement</div><div class="choice">Trial balance</div><p class="tip"><b>Why:</b> the income statement covers a period of time. The balance sheet covers one date.</p></div></div>
-      <div><h3><a href="#quiz">Questions <svg class="arrow"><use href="#arrow"/></svg></a></h3><p>Every answer tells you why it is right.</p></div></li>
-    <li class="feature" id="graders"><div class="phone"><div class="screen"><small>Role-play score, example</small><strong style="font-size:44px;line-height:1">82</strong><div class="bar"><i style="width:82%"></i></div><p class="tip"><b>Did well:</b> clear opening and a specific plan.</p><p class="tip"><b>Fix first:</b> say what the plan costs.</p><p class="tip"><b>Then:</b> end by asking the judge for questions.</p></div></div>
-      <div><h3>Graders</h3><p>Score a role-play, paper, or pitch deck with DECA's points and see what to fix first.</p><select class="pickevent" id="pickEvent" aria-label="Choose an event to grade"><option value="">Choose your event</option></select></div></li>
-    <li class="feature" id="cards"><div class="phone"><div class="screen" id="homeCards"></div></div>
-      <div><h3>Flashcards</h3><p><span id="nCards"></span> cards in seven subjects. Tap one to flip it. Each event page has its own deck.</p></div></li>
-  </ul>
-</div></section>
-
-<section class="block end"><div class="wrap"><h2>Got two minutes?</h2><a class="cta" href="#quiz">Try a question <svg class="arrow"><use href="#arrow"/></svg></a></div></section>
 </main>
 <article id="eventPage" hidden></article>
 
 <footer><div class="wrap"><a class="logo" style="margin:0;font-size:15px" href="#top"><span data-name></span></a>
   <nav aria-label="Footer"><a href="#deca">DECA events</a><a href="#practice">Practice</a><a href="#graders">Graders</a><a href="#cards">Flashcards</a></nav>
-  <p>An independent student project. Not affiliated with or endorsed by any organization named on this page.</p></div></footer>
+  <p>An independent student project. Not affiliated with or endorsed by DECA Inc.</p></div></footer>
 
 <script>
 // ====== EDIT THIS PART TO MAKE IT YOURS ======
@@ -436,7 +330,6 @@ button.choice:not(:disabled):hover{border-color:var(--accent)}
 const SITE_NAME = "WinnerPrep";
 
 // name, color
-const orgs = [["DECA","#F2B84B"],["BPA","#6FB1E0"],["FBLA","#4CAF82"],["HOSA","#E5786D"],["TSA","#E58F5B"],["Science Olympiad","#9CC46A"],["Speech and Debate","#B99AE0"]];
 
 // organization, event name, code, type (code and type are optional)
 const events = [
@@ -500,16 +393,6 @@ const events = [
   ["DECA", "Virtual Business Challenge-Restaurant", "VBCRS", "Online"],
   ["DECA", "Virtual Business Challenge-Retail", "VBCRT", "Online"],
   ["DECA", "Virtual Business Challenge-Sports", "VBCSP", "Online"],
-  ["BPA","Fundamental Accounting"],
-  ["BPA","Advanced Spreadsheet Applications"],
-  ["FBLA","Business Law"],
-  ["FBLA","Economics"],
-  ["HOSA","Medical Terminology"],
-  ["HOSA","Pharmacology"],
-  ["TSA","Coding"],
-  ["Science Olympiad","Anatomy and Physiology"],
-  ["Science Olympiad","Codebusters"],
-  ["Speech and Debate","Lincoln-Douglas Debate"]
 ];
 
 // ---- QUESTION SETS ----
@@ -591,7 +474,32 @@ const sets = {
   ["A bakery records a sale only when the customer hands over money. Which method is this?", "Cash basis", "Accrual basis", "Double entry", "Cost basis", "Cash basis follows the money."],
   ["What is a brand promise?", "What customers can expect each time", "A legal guarantee from the maker", "A coupon given to customers who come back", "A slogan used in one campaign", "Breaking it costs trust."],
   ["Which is a cost of owning a home that renters usually avoid?", "Property tax", "Electricity", "Internet service", "Groceries", "Owners also pay for repairs."],
-  ["How should most slides look?", "Short points with one clear idea", "Every word you plan to say", "Many colors, sounds, and moving pictures", "Long paragraphs in small type", "People cannot read and listen at the same time."]
+  ["How should most slides look?", "Short points with one clear idea", "Every word you plan to say", "Many colors, sounds, and moving pictures", "Long paragraphs in small type", "People cannot read and listen at the same time."],
+  ["A pizza shop gets faster ovens and can offer more pizzas at every price. What happened?", "Supply increased", "Demand increased", "Supply decreased", "Demand stayed high", "Better equipment lets sellers offer more at each price."],
+  ["The price of coffee jumps, so more people buy tea. What are coffee and tea?", "Substitutes", "Complements", "Unrelated goods", "Raw materials", "Buyers switch from one to the other."],
+  ["Which pair of goods are complements?", "Printers and ink", "Butter and margarine", "Bus rides and train rides", "Two brands of bottled water", "People use them together."],
+  ["Which part of the business cycle comes right after a peak?", "Contraction", "Recovery", "Expansion", "A second peak", "Growth slows after the economy hits its high point."],
+  ["What does the consumer price index track?", "Changes in prices people pay over time", "The number of shoppers in each store", "How much companies pay their suppliers", "The price of one stock over a year", "It is a common way to measure inflation."],
+  ["Which economic question asks who gets the goods that are made?", "For whom to produce", "How to produce", "What to produce", "When to stop producing the goods", "Every economy has to decide how to share what it makes."],
+  ["A teacher, a barber, and a nurse are examples of which resource?", "Human", "Capital", "Natural", "Financial", "Labor is a human resource."],
+  ["What is specialization?", "Focusing on one job or product", "Doing every job in the business", "Hiring workers from other countries", "Selling many unrelated products", "Workers get faster and better at one thing."],
+  ["Which email closing fits a message to a client you just met?", "Sincerely,", "Later!", "xoxo,", "Talk to you soon, my friend,", "A polite closing fits a new business contact."],
+  ["You must tell a team about a small schedule change. Which channel is best?", "A short group email", "A printed formal report", "A one-hour meeting for all staff", "A note on one person's desk", "The message is simple, and everyone gets the same details."],
+  ["What is paraphrasing?", "Putting an idea in your own words", "Copying a sentence with quote marks", "Reading a passage out loud", "Making a paragraph longer than it was", "You still have to credit the source."],
+  ["Which is plagiarism?", "Using someone's words without credit", "Quoting a book and naming the author", "Asking a coworker to check your report", "Writing about your own experience", "Credit the source, even when you change a few words."],
+  ["What is a \"bcc\" on an email for?", "Sending a copy that others cannot see", "Marking the message as very urgent", "Attaching a file that is too large", "Blocking a reply from the main reader", "Bcc stands for blind carbon copy."],
+  ["Which file type is best for sharing a final document that should not shift around?", "PDF", "Plain text", "Draft slide deck", "Spreadsheet with formulas", "A PDF looks the same on most devices."],
+  ["Which spreadsheet formula adds cells A1 through A5?", "=SUM(A1:A5)", "=ADD(A1,A5)", "=A1+A5", "=TOTAL(A1-A5)", "The colon means every cell from A1 to A5."],
+  ["What is cloud storage?", "Saving files on servers you reach online", "Saving files on a drive in your desk", "Printing files and keeping them in a cabinet", "Sending files to a repair shop", "You can open the files from many devices."],
+  ["A team member does not do their share. What should the team do first?", "Ask them what is getting in the way", "Remove their name from the project", "Do the work and say nothing about it", "Complain to other teams about them", "There may be a problem the team can solve."],
+  ["What is a good reason to accept constructive feedback?", "It shows you how to improve", "It means your boss dislikes you", "It lets you skip the next review", "It proves the other person is always right", "Use the part that helps you do better work."],
+  ["Which behavior shows respect for a coworker's culture?", "Asking politely and listening", "Joking about their accent", "Assuming all people from there agree", "Avoiding them so that you do not offend", "Respect starts with curiosity and care."],
+  ["What is an example of discrimination at work?", "Refusing to hire someone because of their religion", "Refusing to hire someone who missed the interview", "Giving a raise to the worker with the best sales", "Asking all applicants to take the same skills test", "Hiring should depend on ability to do the job."],
+  ["Which part of a business handles buying the supplies it needs?", "Purchasing", "Promotion", "Payroll", "Public relations and events", "Purchasing finds vendors and places orders."],
+  ["A store owner checks who wants to buy, what they need, and what they will pay. What is this?", "Marketing research", "Quality control", "Credit checking", "Employee orientation for new hires", "It helps the owner make better choices."],
+  ["What is customer lifetime value?", "Total profit expected from one customer over time", "The age at which most customers stop buying", "The price of the first item a customer buys", "How long a customer waits in line at the store", "It shows why keeping customers matters."],
+  ["Why is it smart to back up files?", "You can recover them after a loss", "Your computer will run twice as fast", "You will not need a password", "Other people will be able to edit them", "A crash or attack can wipe out the only copy."],
+  ["Which skill do you use when you break a big problem into small parts?", "Critical thinking", "Public speaking", "Data entry", "Physical strength and speed", "Smaller parts are easier to study and solve."]
 ],
 "Marketing": [
   ["A brand targets people who love hiking and value the outdoors. Which type of segmentation is this?","Psychographic","Demographic","Geographic","Income-based","Psychographics cover interests, values, and lifestyle."],
@@ -668,7 +576,32 @@ const sets = {
   ["What does a barcode scanner help a store do?", "Track sales and stock as they happen", "Choose a new target market", "Write better descriptions of its products", "Negotiate with a supplier", "Fast data helps the store reorder on time."],
   ["Which team role is most about creative thinking?", "Suggesting many ideas without judging them", "Checking each invoice for spelling and math mistakes", "Repeating a process the same way", "Filing reports by date", "Judging too early stops ideas."],
   ["A brand buys a smaller, well-known brand. What does it gain fastest?", "Customers who already know the name", "A lower cost for every product", "A patent on every idea that the brand has had", "Freedom from competition", "Building awareness from zero takes years."],
-  ["Which is a consumer good used by a household?", "Laundry soap bought for home", "Flour bought by a bakery", "Steel bought by a car maker", "Copy paper bought by an office", "Final consumers buy for their own use."]
+  ["Which is a consumer good used by a household?", "Laundry soap bought for home", "Flour bought by a bakery", "Steel bought by a car maker", "Copy paper bought by an office", "Final consumers buy for their own use."],
+  ["A snack company sells a small pack to kids and a protein pack to athletes. What is this?", "Differentiated marketing", "Mass marketing", "Test marketing", "Cooperative marketing", "Each segment gets its own product."],
+  ["A company sells the same product to everyone with one plan. What is this?", "Mass marketing", "Niche marketing", "Direct mail marketing", "Relationship marketing", "It treats the market as one group."],
+  ["Dividing buyers by city and climate uses which type of segmentation?", "Geographic", "Behavioral", "Demographic", "Psychographic and lifestyle", "It is based on where people live."],
+  ["Dividing buyers by how often they use a product is which type of segmentation?", "Behavioral", "Geographic", "Demographic", "Climate and location", "It is based on what buyers do."],
+  ["Which is a push strategy?", "Giving retailers a discount to stock an item", "Running TV ads that make shoppers ask for it", "Posting videos for the people who use it", "Mailing coupons to families at home", "Push aims at the channel, not the final buyer."],
+  ["Which is a pull strategy?", "Ads that make shoppers ask stores for an item", "A bonus for store managers who order more", "A trade show booth for wholesalers only", "Free display racks for each retailer", "Pull creates demand from the final buyer."],
+  ["A maker and a local store split the cost of an ad. What is this called?", "Cooperative advertising", "Comparative advertising", "Institutional advertising", "Public service advertising", "Both sides gain and share the cost."],
+  ["An ad promotes a company's good name, not a product. What kind of ad is this?", "Institutional", "Promotional", "Classified", "Cooperative and local", "It builds the image of the whole company."],
+  ["What does \"frequency\" mean in advertising?", "How many times a person sees the ad", "How many people see it at least once", "How loud the ad is on the radio", "How much one ad costs to make", "Reach counts people. Frequency counts repeats."],
+  ["An email went to 2,000 people, and 500 opened it. What is the open rate?", "25%", "4%", "20%", "50%", "500 / 2,000 = 25%."],
+  ["A site had 4,000 visitors and 120 bought something. What is the conversion rate?", "3%", "30%", "12%", "0.3%", "120 / 4,000 = 3%."],
+  ["What is a brand extension?", "Using a known name on a new kind of product", "Making the logo bigger on each package", "Selling the same item in one more store", "Keeping a product on sale for longer", "It borrows trust from the existing brand."],
+  ["Coca-Cola's curved bottle helps shoppers know the brand at once. What is this an example of?", "Brand recognition", "Brand licensing", "Price competition", "Product liability", "Customers identify the brand without reading the name."],
+  ["A cartoon studio lets a shirt maker use its character for a fee. What is this?", "Licensing", "Franchising", "Wholesaling", "Private labeling", "The owner gives permission in return for payment."],
+  ["What does product planning decide?", "What to sell and how to improve it", "Which workers get a day off", "How to pay the monthly bills", "Where to hold the yearly staff party", "It matches products with what customers want."],
+  ["Which is a benefit of a product, not a feature?", "You save an hour each week", "It has a 5,000 mAh battery", "It weighs less than two pounds", "It comes in seven different colors", "A benefit is what the buyer gains."],
+  ["What is the last step in most sales processes?", "Follow up with the customer", "Greet the customer", "Present the product", "Handle the objection", "Following up builds repeat business."],
+  ["\"Would you like the blue one or the black one?\" Which close is this?", "Choice close", "Standing-room-only close", "Service close", "Silent and direct close", "The customer picks between two ways to buy."],
+  ["Which statement answers a price objection best?", "It costs more, but it lasts three times longer.", "That is the price, so take it or leave it.", "You should save up and come back.", "Other people buy it without complaining to me.", "It shows the value behind the price."],
+  ["What does a store planogram show?", "Where each product goes on the shelves", "How much each worker sold last week", "Which customers owe the store money", "When the next delivery truck will come", "It keeps displays consistent and easy to shop."],
+  ["Why do grocery stores put candy near the checkout?", "To get impulse buys", "To hide it from most shoppers", "To keep it cold", "To make the line move faster", "Shoppers add small items without planning to."],
+  ["What is break-even pricing based on?", "Covering all costs with no profit", "Matching the highest rival price", "Charging what the first buyer offers", "Selling below cost to get attention", "The price is set so that revenue equals total costs."],
+  ["Two stores agree in secret to charge the same high price. What is this?", "Price fixing", "Price skimming", "Price matching for customers", "Price bundling", "It is illegal because it blocks fair competition."],
+  ["A store advertises a cheap TV it does not have, then pushes a costly one. What is this?", "Bait and switch", "Suggestive selling", "Loss leader pricing", "A seasonal clearance sale", "It misleads buyers and is illegal."],
+  ["Which question does a customer satisfaction survey answer?", "Did we meet your expectations?", "How many stores do our rivals own?", "What did it cost us to make this?", "Who invented this type of product?", "It measures how buyers feel after the sale."]
 ],
 "Finance": [
   ["Current assets are $90,000 and current liabilities are $60,000. What is the current ratio?","1.5","0.67","3.0","30,000","90,000 / 60,000 = 1.5."],
@@ -745,7 +678,32 @@ const sets = {
   ["A loan of $5,000 has 8% simple interest for 2 years. What is the total to repay?", "$5,800", "$5,400", "$800", "$5,832", "Interest is 5,000 x 0.08 x 2 = 800."],
   ["Interest on most business loans has what effect on taxes?", "It lowers taxable income", "It raises taxable income", "It has no effect at all", "It ends the income tax", "Interest is usually a deductible expense."],
   ["What does a risk inventory do?", "Lists the risks a business faces", "Counts the goods stored in a warehouse", "Ranks workers by performance", "Sets the price of insurance", "You have to know your risks before you manage them."],
-  ["Two banks and an insurer merge into one financial company. What is this trend called?", "Convergence", "Inflation", "Liquidation", "Recession", "Different kinds of financial services come together."]
+  ["Two banks and an insurer merge into one financial company. What is this trend called?", "Convergence", "Inflation", "Liquidation", "Recession", "Different kinds of financial services come together."],
+  ["Which account goes on an income statement?", "Rent expense", "Equipment", "Accounts payable", "Common stock issued", "Income statements show revenue and expenses."],
+  ["Which account is closed at the end of each year?", "Sales revenue", "Cash", "Land", "Notes payable to the bank", "Revenue and expense accounts restart at zero."],
+  ["A company owes workers for the last week of the year. What does it record?", "Accrued wages", "Prepaid wages", "Unearned wages", "Depreciated wages for the year", "The work is done, but the pay is still owed."],
+  ["Which entry records paying $700 cash for rent?", "Debit rent expense, credit cash", "Debit cash, credit rent expense", "Debit rent expense, credit sales", "Debit accounts payable, credit rent expense", "Expenses go up with a debit. Cash goes down with a credit."],
+  ["What does \"posting\" mean in accounting?", "Moving journal entries to the ledger", "Mailing invoices to each customer", "Hanging a report on the office wall", "Paying a bill before it is due", "The ledger groups entries by account."],
+  ["What is petty cash used for?", "Small everyday costs", "Large equipment purchases", "Monthly payroll for the staff", "Paying shareholders", "It avoids writing a check for minor items."],
+  ["Total assets are $500,000 and net income is $40,000. What is return on assets?", "8%", "12.5%", "4%", "80%", "40,000 / 500,000 = 8%."],
+  ["Equity is $250,000 and net income is $50,000. What is return on equity?", "20%", "5%", "25%", "50%", "50,000 / 250,000 = 20%."],
+  ["Liabilities are $120,000 and equity is $180,000. What are total assets?", "$300,000", "$60,000", "$120,000", "$180,000", "Assets = liabilities + equity."],
+  ["Beginning inventory is $20,000, purchases are $50,000, and ending inventory is $15,000. What is cost of goods sold?", "$55,000", "$85,000", "$45,000", "$35,000", "20,000 + 50,000 - 15,000 = 55,000."],
+  ["Which business most needs a job costing system?", "A custom home builder", "A salt factory", "A soft drink bottler", "A company that makes only paper clips", "Each home has its own costs to track."],
+  ["What is a stock split?", "Trading each share for more shares at a lower price", "Dividing a company into two new companies", "Paying owners half of the yearly profit", "Selling half of the stock to one large buyer", "The total value of what you own stays the same."],
+  ["Which owner usually has voting rights?", "A common stockholder", "A bondholder", "A bank that made a loan", "A customer with a store credit card", "Common shares usually carry one vote each."],
+  ["A bond pays 5% on a $1,000 face value. How much interest is paid each year?", "$50", "$5", "$500", "$1,050", "1,000 x 0.05 = 50."],
+  ["What is a bull market?", "A period of rising stock prices", "A period of falling stock prices", "A market that trades only farm goods", "A day when stock markets are closed", "A bear market is the opposite."],
+  ["What does an initial public offering do?", "Sells a company's shares to the public for the first time", "Lets a company buy back all of its shares at once", "Gives free shares to every worker at the company", "Combines two public companies into one company", "It raises money and makes the company public."],
+  ["What does liquidity mean?", "How fast an asset turns into cash", "How much an asset has gained", "How long a loan will last", "How risky a company's products are", "Cash is the most liquid asset."],
+  ["Which asset is the least liquid?", "An office building", "A checking account", "A listed stock", "Money in a savings account", "A building can take months to sell."],
+  ["What does a credit analyst decide?", "If a borrower is likely to repay", "Which ads a bank should run", "What a company should sell next", "How to design a new credit card", "The analyst studies income, debt, and history."],
+  ["Which are three of the \"C's\" of credit?", "Character, capacity, capital", "Cash, coupons, checks", "Cost, color, convenience", "Contracts, courts, and customers", "Lenders use them to judge a borrower."],
+  ["A savings account pays 4% while inflation is 3%. What is the real return, roughly?", "1%", "7%", "12%", "4%", "Subtract inflation from the rate: 4% - 3%."],
+  ["You exchange $200 at a rate of 0.90 euros per dollar. How many euros do you get?", "180", "222", "190", "110", "200 x 0.90 = 180."],
+  ["A country's currency gets stronger. What usually happens to its imports?", "They get cheaper to buy", "They get more costly", "They become illegal", "They stop until the currency falls", "Each unit of currency buys more foreign goods."],
+  ["What is money laundering?", "Hiding where illegal money came from", "Trading old bills for new ones", "Moving savings to a better bank", "Paying a debt before it is due", "Banks must watch for it and report it."],
+  ["Which document lists what a customer bought and the amount owed?", "Invoice", "Resume", "Purchase request", "Packing tape label", "The seller sends it to ask for payment."]
 ],
 "Hospitality and Tourism": [
   ["A 200-room hotel sold 150 rooms. What is its occupancy rate?","75%","50%","133%","80%","150 / 200 = 75%."],
@@ -822,7 +780,32 @@ const sets = {
   ["Which offer builds repeat visits best?", "A free night after ten stays", "A higher rate for returning guests", "A one-time ad on a billboard", "A smaller room at the same price", "Rewards give guests a reason to return."],
   ["What is job shadowing in a hotel?", "Following a worker to learn the job", "Working a night shift alone", "Watching guests on a security camera", "Doing two jobs at the same time", "It is a good way to explore a career."],
   ["A tour guide speaks clearly, smiles, and learns names. Which skill is this?", "People skills", "Accounting skills", "Repair skills", "Coding skills", "Guests remember how they were treated."],
-  ["What should a restaurant do after changing its menu prices?", "Update every menu, sign, and website", "Wait for guests to notice", "Tell only the kitchen staff", "Remove the prices from the menu and wait", "Guests expect to pay the price they saw."]
+  ["What should a restaurant do after changing its menu prices?", "Update every menu, sign, and website", "Wait for guests to notice", "Tell only the kitchen staff", "Remove the prices from the menu and wait", "Guests expect to pay the price they saw."],
+  ["What does a property management system help a hotel do?", "Track rooms, bookings, and bills", "Choose the art for each hallway", "Train cooks to use a grill", "Build more floors on the hotel", "It is the main software at most front desks."],
+  ["A travel site sells a hotel's rooms and keeps 15% of each sale. What is the 15%?", "A commission", "A deposit", "A room tax", "A cleaning fee for the guest", "The hotel pays for each booking it receives."],
+  ["A guest books a $180 room through a site that keeps 15%. How much does the hotel get?", "$153", "$165", "$27", "$207", "180 x 0.85 = 153."],
+  ["Why do hotels like direct bookings on their own website?", "They do not pay a commission", "They do not have to clean the room", "Guests never cancel them", "Guests must stay longer than a week", "The hotel keeps more of the room rate."],
+  ["What is a cruise ship an example of?", "Lodging and transportation together", "A quick-service restaurant", "A public park run by a city", "A rental car business at a port", "Guests travel, sleep, and eat in one place."],
+  ["What does a rental car agency's damage check at pickup do?", "Records dents before the trip", "Sets the price of gas", "Decides who gets a license", "Shows the renter where to drive", "It protects the renter and the company."],
+  ["Which restaurant type has table service, a dress code, and high prices?", "Fine dining", "Fast casual", "Quick service", "Food truck or market stall", "Guests pay for service and setting as well as food."],
+  ["Which is true of a fast casual restaurant?", "You order at a counter and get fresher food", "A host seats you and a server takes orders", "Guests must book a table a month ahead", "It only serves food at private events", "It sits between quick service and full service."],
+  ["What does \"86\" mean in many restaurant kitchens?", "The item is out", "The order is ready", "The table has eight guests", "The guest wants extra sauce", "Servers stop selling the item."],
+  ["What does mise en place mean in a kitchen?", "Having everything ready before cooking", "Cleaning the grill after closing", "Serving the oldest guest first", "Adding salt at the end of cooking", "It is French for \"put in place.\""],
+  ["How long can perishable food safely sit in the temperature danger zone, under USDA advice?", "No more than 2 hours", "Up to 6 hours", "As long as it is covered", "Up to 24 hours if it was cooked first", "Above 90°F, the limit drops to 1 hour."],
+  ["A worker has vomiting. What should the manager of a restaurant do?", "Send the worker home", "Have the worker wear a mask", "Move the worker to salads", "Let the worker finish the shift first", "Sick workers can spread illness through food."],
+  ["A server sees that a guest has had too much alcohol. What should the server do?", "Stop serving alcohol and tell a manager", "Offer a stronger drink at a lower price", "Ask the guest to drive home right away", "Ignore it unless the guest complains", "Serving more can hurt people and break the law."],
+  ["What is a group rate?", "A lower price for booking many rooms", "A fee added for noisy guests", "The rate for the largest room", "A price that changes every hour", "Hotels give discounts for volume."],
+  ["What does a meeting planner check first about a venue?", "If it fits the number of people", "If it has a gift shop", "If the walls are a nice color", "If the owner likes the topic", "Size comes before the smaller details."],
+  ["Which event is a trade show?", "Companies show products to buyers in one field", "A family rents a hall for a wedding", "A city holds a parade on a holiday", "Fans line up for a movie premiere at night", "Businesses meet buyers and each other."],
+  ["A stadium sells its name to a bank for $5 million a year. What is this?", "Naming rights", "Ticket scalping", "A franchise fee", "A service contract for the field", "The bank pays to have its brand on the stadium."],
+  ["What are concessions at a ball game?", "Food and drinks sold there", "Seats near the field", "Rules for the players", "Free tickets for season members", "They earn money beyond ticket sales."],
+  ["Which is cultural tourism?", "Visiting museums and local festivals", "Flying in for a sales meeting", "Staying home to rest for a week", "Driving to a dentist in the next town", "The trip is about a place's history and way of life."],
+  ["Which is a sustainable choice for a hotel?", "Reusing towels if the guest agrees", "Leaving lights on in empty rooms", "Washing half loads of sheets", "Giving out new plastic bottles each hour", "It saves water, energy, and money."],
+  ["A guest leaves a phone in a room. What should housekeeping do?", "Turn it in to lost and found", "Call the last number on it", "Keep it until the guest calls", "Leave it for the next guest to return", "Staff record it so that it can be returned."],
+  ["Why do restaurants train staff on every menu item?", "So they can answer guests' questions", "So they can change the recipes", "So they can set their own prices", "So they can skip lunch during a shift", "Guests trust a server who knows the food."],
+  ["A hotel averages 4 stars. It wants to know why some guests give 2. What should it study?", "The comments in low reviews", "The number of rooms it has", "The rates of hotels overseas", "The guests who never left a review", "Comments show the exact problems."],
+  ["A tour costs $1,200 to run and seats 40. What price per seat breaks even with 30 sold?", "$40", "$30", "$48", "$36", "1,200 / 30 = 40."],
+  ["A restaurant's labor cost is $9,000 on $30,000 in sales. What is the labor cost percentage?", "30%", "33%", "27%", "21%", "9,000 / 30,000 = 30%."]
 ],
 "Business Management and Administration": [
   ["Which tasks decide the shortest time a project can take?","The tasks on the critical path","The tasks with the most workers","The tasks that cost the most","The tasks with extra slack time","A delay on the critical path delays the whole project."],
@@ -899,7 +882,32 @@ const sets = {
   ["Which goal is an outcome, not an activity?", "Cut customer wait time to 5 minutes", "Hold three staff meetings about service", "Send out a survey", "Read a book on service", "An outcome is the result you want."],
   ["What is a feasibility report used for?", "Deciding if a project is worth doing", "Listing who was hired last year", "Showing how much each worker earned last year", "Thanking a client for an order", "It covers cost, time, and risk."],
   ["Your coworker is taking supplies home. What is the best action?", "Report it through the proper channel", "Post about it in the group chat", "Take some supplies too", "Search the coworker's bag after the shift ends", "Staying quiet can make you part of the problem."],
-  ["How should a manager give hard news to a worker?", "In private, clearly and with respect", "By text late at night", "In front of the whole team", "Through a coworker who knows the person well", "Respect keeps trust even when the news is bad."]
+  ["How should a manager give hard news to a worker?", "In private, clearly and with respect", "By text late at night", "In front of the whole team", "Through a coworker who knows the person well", "Respect keeps trust even when the news is bad."],
+  ["Which leader lets the team make most decisions alone?", "Laissez-faire", "Autocratic", "Democratic", "Strict and rule-based", "It works best with skilled, driven teams."],
+  ["What is conceptual skill in a manager?", "Seeing how the whole business fits together", "Fixing a machine on the factory floor", "Typing quickly without any mistakes", "Chatting easily with each new customer", "Top managers use it the most."],
+  ["Which level of management leads workers on daily tasks?", "Supervisory", "Top", "Middle", "Board of directors", "Supervisors work closely with front-line staff."],
+  ["What is empowerment?", "Giving workers power to make decisions", "Making workers ask before every step", "Paying workers only for overtime", "Watching workers on camera all day", "People often care more when they have a say."],
+  ["What is a flat organization?", "One with few levels of management", "One with only one location", "One that has stopped growing", "One where nobody is in charge of anything", "Decisions can move faster."],
+  ["What is centralization?", "Top managers make most decisions", "Each store sets its own rules", "Workers choose their own boss", "All offices move to one building", "Decentralization spreads decisions out."],
+  ["What is a policy?", "A general rule that guides decisions", "A one-time sale on old stock", "A list of last year's customers", "A drawing of the office floor plan", "Procedures give the exact steps."],
+  ["Which goal is short-term?", "Fill two open jobs this month", "Enter Asia within ten years", "Become the industry leader", "Build a new factory by the end of the decade", "Short-term goals usually take a year or less."],
+  ["What does a balanced budget mean?", "Spending equals income", "Spending is always cut", "Income is saved in full", "Each department gets the same amount", "Nothing is left over, and nothing is owed."],
+  ["What does a RACI chart make clear?", "Who does what on a project", "How much each task costs", "Which week has a holiday", "Why the project was started late", "It lists who is responsible, accountable, consulted, and informed."],
+  ["A task takes 6 days but has 9 days available. What is the 3-day gap called?", "Slack", "Scope", "Overtime", "A milestone date", "The task can slip 3 days without a delay."],
+  ["What is a project charter?", "A document that approves a project and names its manager", "A list of every email sent during a project", "A chart that ranks workers by speed on a project", "A bill sent to the client after a project is done", "It gives the manager the right to begin."],
+  ["What is a work breakdown structure?", "A project split into smaller parts", "A plan for when machines fail", "A list of workers' break times", "A report on why a project was canceled", "Small parts are easier to plan and assign."],
+  ["Which is a warranty?", "A promise to fix or replace a faulty product", "A price cut for buying more than one item", "A fine for paying a bill after it is due", "A rule about how to return a library book", "It can be written or implied."],
+  ["A contract signed by a 12-year-old is often what?", "Voidable", "Guaranteed", "Permanent", "Binding on every person who saw it", "Minors can usually back out."],
+  ["What is an example of negligence?", "Leaving ice on a store's steps for days", "Charging more than a store next door", "Closing early on a public holiday", "Ending a sale on the date in the ad", "The store failed to take reasonable care."],
+  ["Which law sets U.S. overtime pay rules?", "Fair Labor Standards Act", "Americans with Disabilities Act", "Clean Water Act", "Sherman Antitrust Act of 1890", "Many workers earn 1.5 times their pay after 40 hours."],
+  ["A worker earns $16 an hour and works 45 hours. With time and a half after 40, what is the pay?", "$760", "$720", "$800", "$1,080", "40 x 16 = 640, and 5 x 24 = 120."],
+  ["What is a job description?", "A list of a job's duties and needs", "A review of how a worker did", "A photo of the work area", "A record of when a worker clocked in", "It helps people decide whether to apply."],
+  ["What is employee turnover?", "Workers leaving and being replaced", "Workers moving to a new desk", "Workers trading shifts for a day", "Workers selling more than last year", "High turnover raises hiring and training costs."],
+  ["A firm had 50 workers, and 10 left during the year. What is the turnover rate?", "20%", "10%", "5%", "40%", "10 / 50 = 20%."],
+  ["Which is a benefit of diverse teams?", "More points of view", "Fewer questions", "No need for training", "Everyone agrees on the first idea", "Different experience leads to more ideas."],
+  ["What is dual sourcing?", "Buying the same part from two suppliers", "Selling one product in two stores", "Paying a supplier twice by mistake", "Having two workers share one computer", "If one supplier fails, the other can deliver."],
+  ["What does lead time measure?", "Time from order to delivery", "Time a leader spends in meetings", "Time it takes to hire a manager", "Time a customer spends in the store", "You need it to know when to reorder."],
+  ["A company collects customer emails. What is the ethical thing to do?", "Tell people how it will use them", "Sell the list to anyone who asks", "Post the list on its website", "Keep the use secret until someone complains", "People should know and agree."]
 ],
 "Entrepreneurship": [
   ["Why do many small owners choose an LLC over a sole proprietorship?","It helps protect personal assets","It removes all taxes","It lets them sell stock on an exchange","It requires no paperwork","An LLC is separate from the owner for most business debts."],
@@ -976,7 +984,32 @@ const sets = {
   ["Which question belongs in a focus group about a new snack?", "What do you think of the taste?", "How much money does your family earn each year?", "Who did you vote for?", "Can you sell this for us?", "Ask about the product."],
   ["What does a cash flow statement show that an income statement does not?", "When money really came in and went out", "How much profit was earned", "How much was sold on credit", "How much the building and equipment are worth", "A business can earn a profit and still run out of cash."],
   ["Which owner uses lean thinking?", "One who removes steps that add no value", "One who hires before there is work", "One who orders extra just in case", "One who adds a second form for each approval", "Lean means less waste."],
-  ["What should you do before signing a lease for a shop?", "Check local zoning rules", "Order all of your stock", "Print your business cards", "Hire a full staff", "Some areas do not allow certain businesses."]
+  ["What should you do before signing a lease for a shop?", "Check local zoning rules", "Order all of your stock", "Print your business cards", "Hire a full staff", "Some areas do not allow certain businesses."],
+  ["What is a competitive analysis in a business plan?", "A study of rivals' strengths and weaknesses", "A list of contests the owner has won", "A test to pick the best job applicant", "A report on the owner's personal savings", "It shows where the new business can stand out."],
+  ["Which is indirect competition for a movie theater?", "A bowling alley", "Another theater nearby", "A theater in the same mall", "A drive-in theater across town", "It meets the same need for fun in a different way."],
+  ["What is a business model?", "How a business makes money", "A small copy of the store", "The owner's daily calendar", "A legal form that opens a business", "It covers what you sell, to whom, and how."],
+  ["What is a revenue stream?", "A source of income for the business", "A river near the factory", "The path customers walk in a store", "A list of bills due at the end of a month", "A gym may earn from fees, classes, and snacks."],
+  ["An owner adds online classes to a yoga studio. What is the owner doing?", "Adding a revenue stream", "Reducing the customer base", "Closing the business", "Giving up control of the studio", "It brings income from a new source."],
+  ["You make candles for $6 each and want a 150% markup on cost. What is the price?", "$15", "$9", "$12", "$90", "6 x 1.5 = 9, and 6 + 9 = 15."],
+  ["A food cart earns $3 per taco after variable costs. Fixed costs are $900 a month. How many tacos break even?", "300", "900", "270", "2,700", "900 / 3 = 300."],
+  ["You own 100% and sell 20% to an investor for $40,000. What is the business worth by that deal?", "$200,000", "$80,000", "$240,000", "$800,000", "40,000 / 0.20 = 200,000."],
+  ["What is a line of credit?", "Money you can borrow as you need it, up to a limit", "A single loan that you get all at once and never reuse", "A gift from a bank to a new business in its first year", "A row of customers who are waiting to pay a bill", "You pay interest only on what you use."],
+  ["What does a business incubator offer?", "Space and advice for new businesses", "Free products for shoppers", "Loans that never need to be repaid", "A buyer for businesses that are closing", "It helps startups survive the early stage."],
+  ["Which is a sunk cost for a new café?", "Money spent on last month's design work", "Next month's rent on the building", "Coffee beans you plan to order", "Wages for a worker you may hire in spring", "It is spent and cannot be recovered."],
+  ["Why might an owner lease equipment instead of buying it?", "Lower cost up front", "Full ownership from day one", "No monthly payments", "A chance to sell it for a profit", "Leasing keeps cash free for other needs."],
+  ["What is an EIN?", "A tax ID number for a business", "A score that ranks new businesses", "A code printed on each product", "A password for a company's bank app", "The IRS issues it for free."],
+  ["What does a business license do?", "Gives legal permission to operate", "Protects a logo from being copied", "Promises that the business will profit", "Pays the owner if sales are too low", "Rules differ by city and state."],
+  ["What is product liability insurance for?", "Claims that a product hurt someone", "Damage to the owner's car", "A drop in the price of a product", "A worker who quits without notice", "A maker can be sued if its product causes harm."],
+  ["Which question tests demand before you build?", "Would you pay $10 for this today?", "Do you think I am creative?", "Should I choose a blue logo?", "How long have you lived in this town?", "Willingness to pay is stronger proof than praise."],
+  ["What is a landing page test?", "A web page that checks if people sign up for an idea", "A trial flight that delivers a package to a customer", "A final exam for people who design websites for work", "A page in a plan that lists where a business will move", "It measures interest at low cost."],
+  ["A founder cannot do it all. Which task is best to hand off first?", "Entering receipts each week", "Setting the company's vision", "Choosing a business partner", "Deciding whether to sell the company", "Routine work is easiest to delegate."],
+  ["What is a nondisclosure agreement?", "A promise to keep information private", "A contract that ends a partnership", "A form that lists a product's price", "A promise never to start a business", "It is often called an NDA."],
+  ["What does \"sweat equity\" mean?", "Ownership earned by working", "Cash from a gym owner", "Money borrowed from family", "A tax on people who work long hours", "Founders often put in time instead of money."],
+  ["What is a harvest strategy near the end of a business's life?", "Taking out cash while spending less", "Planting crops behind the store", "Hiring as many people as possible", "Borrowing more to open new locations", "The owner collects what value is left."],
+  ["Which is a sign of a good business location for a sandwich shop?", "Many offices within walking distance", "No parking and few people nearby", "Five sandwich shops on one block", "Low rent on a road that is closed all year", "It needs steady lunch customers."],
+  ["What is geofencing?", "Sending offers to phones in a set area", "Building a wall around a parking lot", "Blocking a website in one country", "Drawing a map of where workers live", "A shop can reach people who are close by."],
+  ["What is the main risk of growing too fast?", "Running out of cash", "Having too few customers", "Paying no taxes", "Spending too much time on training", "Costs come before the new sales pay off."],
+  ["What should an owner do with a lesson from a failed product?", "Use it to improve the next one", "Hide it from the whole team", "Sell the same product again", "Blame the customers and move on", "Failure gives you information."]
 ],
 "Personal Financial Literacy": [
   ["You save $1,000 at 5% interest, compounded yearly. How much do you have after 2 years?","$1,102.50","$1,100.00","$1,050.00","$1,250.00","1,000 x 1.05 x 1.05 = 1,102.50."],
@@ -1053,7 +1086,32 @@ const sets = {
   ["A stock rises from $40 to $46. What is the percent gain?", "15%", "6%", "13%", "46%", "6 / 40 = 15%."],
   ["What is a benefit of paying bills automatically?", "You avoid late fees", "You pay less in total", "You never need a budget", "Your bills go away", "Keep enough money in the account to cover them."],
   ["Which purchase best fits \"good debt\"?", "A loan for job training", "A card balance for concert tickets", "A payday loan for new shoes", "A store card for a game", "It can raise your future income."],
-  ["Who can help you compare insurance policies?", "A licensed insurance agent", "A bank teller", "A state income tax auditor", "A loan collector", "Ask how the agent gets paid."]
+  ["Who can help you compare insurance policies?", "A licensed insurance agent", "A bank teller", "A state income tax auditor", "A loan collector", "Ask how the agent gets paid."],
+  ["What is opportunity cost when you buy $80 shoes?", "What you would have done with the $80", "The $80 price printed on the box", "The sales tax you paid on the shoes", "The money that the store made from you", "It is the next best choice you gave up."],
+  ["What is the main difference between a debit card and a credit card?", "Debit uses your money and credit is borrowed", "Debit builds your credit score and credit does not", "Debit works online and credit works only in stores", "Debit always charges interest and credit never does", "A credit card balance has to be repaid."],
+  ["Which is a variable expense?", "Groceries", "Car payment", "Rent", "A yearly gym contract paid monthly", "It changes from month to month."],
+  ["What is net worth?", "What you own minus what you owe", "What you earn in one year", "What you have in your wallet", "What a bank is willing to lend you", "Assets - liabilities = net worth."],
+  ["You have $4,000 in savings, a $6,000 car, and a $3,500 loan. What is your net worth?", "$6,500", "$13,500", "$10,000", "$2,500", "4,000 + 6,000 - 3,500 = 6,500."],
+  ["Your salary is $36,000 a year. What is your gross pay each month?", "$3,000", "$3,600", "$1,500", "$2,400", "36,000 / 12 = 3,000."],
+  ["Who is an independent contractor?", "A person who works for themselves and pays their own taxes", "A worker who gets paid sick days from one employer", "A manager who hires people for a large company", "A student who works in the school library for credit", "They usually get a 1099 form, not a W-2."],
+  ["Which tax form is common for money earned from gig work?", "1099", "W-2", "W-4", "Birth certificate copy", "No taxes are taken out, so plan to pay them."],
+  ["What is a tax refund?", "Money back because you paid too much during the year", "A bonus from your employer for doing good work", "A loan that the government gives you each spring", "A penalty for sending in your tax return too late", "It was your money all along."],
+  ["What is a tax deduction?", "An amount that lowers the income you are taxed on", "A fee you pay to file your tax return on time", "A tax that is added to the price of most food", "A share of your pay that goes to your landlord", "Less taxable income usually means less tax."],
+  ["In a progressive tax, what happens as income rises?", "Higher income is taxed at higher rates", "Everyone pays the same rate", "Lower earners pay the highest rate", "Taxes end after a certain income is reached", "The U.S. federal income tax works this way."],
+  ["You earn $500 a week. Taxes and deductions take 22%. What is your take-home pay?", "$390", "$478", "$110", "$400", "500 x 0.78 = 390."],
+  ["You want $1,800 for a trip in 9 months. How much should you save each month?", "$200", "$180", "$162", "$900", "1,800 / 9 = 200."],
+  ["Which is an example of a SMART money goal?", "Save $600 for a laptop by June 1", "Get better with money", "Spend less than my friends do", "Be rich enough to retire someday", "It has an amount and a deadline."],
+  ["What is dollar-cost averaging?", "Investing the same amount on a regular schedule", "Buying only stocks that cost one dollar", "Waiting to invest until prices hit bottom", "Splitting the cost of a stock with a friend", "The same money gets you extra shares in cheap months."],
+  ["What is a target-date fund?", "A fund that gets safer as you near retirement", "A fund that pays out on one set day each month", "A fund that buys only companies that are new", "A fund that closes after it reaches its goal", "It shifts from stocks toward bonds over time."],
+  ["Which is true of a bond compared with a stock?", "It usually has less risk and lower returns", "It makes you a part owner of the company", "It always earns more over 20 years", "It can never lose any of its value", "Bond investors are lenders."],
+  ["A friend says a coin \"can't lose\" and you must buy today. What should you do?", "Step back and research it first", "Buy a small amount right away", "Borrow money to buy even more", "Tell others so that the price goes up", "Pressure and sure profits are warning signs."],
+  ["Your card has a $400 balance at 24% APR. About how much interest is that in one month?", "$8", "$24", "$96", "$2", "24% / 12 = 2%, and 400 x 0.02 = 8."],
+  ["What does a hard inquiry do to your credit score?", "It may lower it a little for a while", "It raises it by 50 points or more", "It erases your late payments", "It locks your score for one full year", "It happens when you apply for credit."],
+  ["What is identity theft?", "Someone uses your personal data to steal", "A bank asks to see your photo ID", "A store loses your order by mistake", "You forget the password to your own account", "Thieves can open accounts in your name."],
+  ["What does freezing your credit do?", "Stops new accounts from being opened in your name", "Stops you from using the cards you already have", "Cancels the debt that you owe to every lender", "Keeps your score from changing until you die", "It is free at each credit bureau."],
+  ["What is a copay?", "A set amount you pay for a doctor visit", "The full price of a hospital stay", "The monthly cost of having insurance", "Money your insurer pays you for being healthy", "Your insurance pays its share of the rest."],
+  ["Who most needs life insurance?", "A parent whose children depend on their pay", "A child who does not have a job yet", "A single adult with no debt or dependents", "A retired person whom nobody relies on", "It replaces income that others need."],
+  ["What does renters insurance cover?", "Your belongings inside the place you rent", "The roof and walls of the building", "Your rent if you spend too much", "The landlord's lost income from empty units", "The landlord's policy does not cover your things."]
 ]
 };
 
@@ -1515,24 +1573,8 @@ const $ = id => document.getElementById(id);
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.title = SITE_NAME;
 document.querySelectorAll("[data-name]").forEach(e => e.textContent = SITE_NAME);
-$("nEvents").textContent = events.length;
-$("nOrgs").textContent = orgs.length;
 $("nCards").textContent = Object.values(decks).flat().length;
 
-
-// Scrolling pills
-const pills = hidden => `<ul ${hidden ? 'aria-hidden="true"' : ""}>` + orgs.concat(orgs).map(([n, c]) => `<li class="pill" style="--c:${c}">${n}</li>`).join("") + "</ul>";
-$("track").innerHTML = pills(false) + pills(true);
-$("carousel").querySelector(".pause").onclick = () => $("carousel").classList.toggle("paused");
-
-// Phone headline
-let turn = 0;
-const showOrg = () => { [$("rotator").textContent, $("rotator").style.color] = orgs[turn]; };
-showOrg();
-if (!calm) setInterval(() => {
-  $("rotator").classList.add("out");
-  setTimeout(() => { turn = (turn + 1) % orgs.length; showOrg(); $("rotator").classList.remove("out"); }, 250);
-}, 2000);
 
 // Saves small things on this device.
 const firstScene = Object.fromEntries(Object.entries(pages).filter(p => p[1][5]).map(([c, p]) => [c, p.slice(3, 6)]));
@@ -1707,9 +1749,6 @@ function endlessRound(set, howMany) {
 // How many different situations the patterns can make, not counting math
 const versions = patterns.reduce((t, p) => t + p[5].reduce((n, g) => n + g[2].length, 0) * fill[p[2]].length, 0);
 
-// The top phone mixes short questions from every set
-const quick = Object.keys(sets).flatMap(tagged).filter(q => q[0].length < 75 && q[5].length < 75 && q.slice(1, 5).every(a => a.length < 28));
-startQuiz($("quizScreen"), () => deal(quick, 5));
 // Practice exams on the home page
 {
   const names = Object.keys(sets), listFor = s => s === "All subjects" ? names.flatMap(tagged) : tagged(s);
@@ -1717,10 +1756,13 @@ startQuiz($("quizScreen"), () => deal(quick, 5));
   let set = resume ? resume.set : names[0], kind = resume ? resume.kind : "learn", size = resume ? resume.size : 10, first = !!resume;
   const area = $("practice"), missedIn = s => listFor(s).filter(q => results[q[0]] === 0);
   const notes = { learn: "You see the answer and the reason after each question.", test: "No help until the end. Then you see what you missed and why.", missed: "Only questions you got wrong last time. Get one right and it leaves the list." };
-  $("pSets").innerHTML = [...names, "All subjects"].map(s => `<button data-pset="${s}">${label[s] || s}</button>`).join("");
+  $("pSets").innerHTML = [...names, "All subjects"].map(s => `<button data-pset="${s}"><b>${label[s] || s}</b><span></span><i></i></button>`).join("");
   showProgress = () => {
-    $("pTable").innerHTML = names.map(s => { const got = sets[s].filter(q => q[0] in results), right = got.filter(q => results[q[0]]).length;
-      return `<tr><th><span class="long">${s}</span><span class="short">${label[s] || s}</span></th><td>${got.length} / ${sets[s].length}</td><td>${right}</td><td>${got.length - right}</td><td>${best[s] ? `${Math.round(best[s][0] / best[s][1] * 100)}%<span> (${best[s].join("/")})</span>` : "None yet"}</td></tr>`; }).join("");
+    area.querySelectorAll("[data-pset]").forEach(b => {
+      const s = b.dataset.pset, all = listFor(s), got = all.filter(q => q[0] in results), missed = missedIn(s).length;
+      b.querySelector("span").textContent = `${got.length} of ${all.length} done` + (missed ? ` · ${missed} missed` : "") + (best[s] ? ` · best ${Math.round(best[s][0] / best[s][1] * 100)}%` : "");
+      b.querySelector("i").style.setProperty("--done", got.length / all.length * 100 + "%");
+    });
     area.querySelector("[data-pkind=missed]").textContent = `Missed (${missedIn(set).length})`;
   };
   const run = () => {
@@ -1753,7 +1795,7 @@ startQuiz($("quizScreen"), () => deal(quick, 5));
 }
 const written = Object.values(sets).flat().length;
 $("nWritten").textContent = written;
-$("nQuestions").textContent = (Math.floor((written + versions) / 1000) * 1000).toLocaleString("en-US") + "+";
+
 
 // Flashcards. Cards you mark as known come back last.
 function startCards(box, list, big) {
@@ -1777,22 +1819,6 @@ function startCards(box, list, big) {
   show();
 }
 startCards($("homeCards"), Object.values(decks).flat());
-
-// Duel scores count up once
-const players = $("players"), scores = players.querySelectorAll("[data-score]");
-if (!calm) {
-  players.classList.add("waiting"); scores.forEach(s => s.textContent = 0);
-  new IntersectionObserver(([e], w) => {
-    if (!e.isIntersecting) return;
-    w.disconnect(); players.classList.remove("waiting");
-    const start = performance.now();
-    requestAnimationFrame(function step(now) {
-      const t = Math.min(1, Math.max(0, now - start) / 1300);
-      scores.forEach(s => s.textContent = Math.round((1 - (1 - t) ** 3) * s.dataset.score));
-      if (t < 1) requestAnimationFrame(step);
-    });
-  }, { threshold: .5 }).observe(players);
-}
 
 // DECA event list with type buttons
 const deca = events.filter(ev => ev[0] === "DECA");
@@ -2079,20 +2105,26 @@ function graderFor(code) {
   if (talk) forms.push(["talk", deck ? "Pitch deck and presentation" : "Presentation", talk]);
   return { forms, deck, written: !!f.written, headings: headings[code] || headings[type], name: ev[1], type };
 }
-function rubricText(rows) { return rows.map(r => `- ${r[0]} (${r[1]} points): ${r[2]}`).join("\n"); }
+function rubricText(rows) { return rows.map((r, i) => `${i + 1}. ${r[0]} (${r[1]} points): ${r[2]}`).join("\n"); }
 function graderHTML(code) {
   const g = graderFor(code);
   if (!g.forms.length) return "";
   return `<section id="grader"><h2>Grade it like a judge</h2>
-    <p class="saved">Same categories and points as DECA's 2026-27 score sheets, in our own words. Have a teammate or your advisor score you. It is hard to grade yourself fairly.</p>
-    ${g.written ? `<div class="card play filecheck"><p><b>Check your ${g.deck ? "pitch deck" : "paper"} for easy points</b></p>
-      <p class="saved" style="margin:0">Finds length, headings, page numbers, and size problems. It does not judge your ideas. Your file stays on your device.</p>
+    <p class="saved">Same categories and points as DECA's 2026-27 score sheets, in our own words. This is practice, not an official score.</p>
+    ${g.written ? `<div class="card play filecheck"><p><b>Step 1. Check your ${g.deck ? "pitch deck" : "paper"} against the rules</b></p>
+      <p class="saved" style="margin:0">This finds length, heading, page number, and size problems. It does not give you a score. Your score comes from step 2.</p>
       <label class="drop"><input type="file" id="file" accept="${g.deck ? ".pdf,.pptx" : ".pdf,.docx"}"><span id="fileName">Choose a ${g.deck ? "PDF or PowerPoint" : "PDF or Word"} file</span></label>
       <ul id="report" class="report" role="status"></ul></div>` : ""}
+    <h3 class="step">${g.written ? "Step 2. Get" : "Get"} a score</h3><p class="saved" style="margin-top:0">Use an AI, or skip this and have a person fill in the sheet below.</p>
     ${g.forms.length > 1 ? `<div class="options"><div role="group" aria-label="Score sheet">${g.forms.map(([k, t]) => `<button data-form="${k}">${t}</button>`).join("")}</div></div>` : ""}
-    <div id="sheet"></div>
-    <div class="card play ai"><p><b>Get feedback from an AI</b></p><p class="saved" style="margin:0">${pages[code][5] ? "This copies a prompt that makes an AI act as your judge and score you with this sheet." : "This copies a prompt with this score sheet. Paste it into any AI chat and attach your file."} That sends your work to that company. AI scores can be wrong, so check DECA's rules on AI use with your advisor.</p>
-      <div><button class="cta" id="copyPrompt">Copy the prompt</button></div><p class="saved" id="copied" role="status" style="margin:0"></p><textarea id="promptText" rows="8" readonly hidden aria-label="AI prompt"></textarea></div></section>`;
+    <div class="card play ai">
+      <p><b>1. Copy this for an AI</b></p>
+      <p class="saved" style="margin:0">${g.written ? `It has DECA's score sheet, plus your ${g.deck ? "pitch deck" : "paper"} if you uploaded it above.` : "It has the score sheet. The AI plays your judge, then scores you."} Paste it into Claude, ChatGPT, or another AI chat. That sends your work to that company. Ask your advisor about DECA's rules on AI use.</p>
+      <div><button class="cta" id="copyPrompt">Copy for AI</button></div><p class="saved" id="copied" role="status" style="margin:0"></p><textarea id="promptText" rows="8" readonly hidden aria-label="AI prompt"></textarea>
+      <p><b>2. Paste the AI's answer here</b></p>
+      <textarea id="aiAnswer" rows="4" aria-label="The AI's answer" placeholder="Paste the whole answer"></textarea>
+      <div><button class="cta" id="fillScores">Fill in my scores</button></div><p class="saved" id="filled" role="status" style="margin:0"></p></div>
+    <div id="sheet"></div></section>`;
 }
 function startGrader(code) {
   const g = graderFor(code);
@@ -2152,14 +2184,28 @@ function startGrader(code) {
     const label = { good: "OK", bad: "Fix", note: "Check" };
     report.innerHTML = "";
     rows.forEach(([s, t]) => { const li = document.createElement("li"), b = document.createElement("b"); li.className = "r-" + s; b.textContent = label[s]; li.append(b, " " + t); report.append(li); });
+    if (fileText) { const li = document.createElement("li"); li.innerHTML = "<b>Next</b> This was only the rules check. Go to step 2 below to get a score."; report.append(li); $("copied").textContent = "Your file is loaded and will be included."; }
+  };
+  // Reads scores such as "3. Problem and opportunity: 7/10" from the pasted answer
+  $("fillScores").onclick = () => {
+    const lines = $("aiAnswer").value.split("\n").map(l => l.replace(/[*_`#|]/g, " ")), plain = t => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(), rows = form[2], missed = [];
+    let filled = 0;
+    rows.forEach(([name, max], i) => {
+      const score = new RegExp(`(\\d+(?:\\.\\d+)?)\\s*(?:points?\\s*)?(?:/|out of)\\s*${max}(?!\\d)`, "i");
+      const line = lines.find(l => plain(l).replace(/^\d+ /, "").startsWith(plain(name)) && score.test(l)) || lines.find(l => new RegExp(`^\\W*${i + 1}\\s*[.):]`).test(l) && score.test(l));
+      const n = line && +line.match(score)[1];
+      if (!line || n > max) return missed.push(name);
+      put(i, Math.round(n)); filled++;
+    });
+    $("filled").textContent = !filled ? `No scores found. Check that you picked the right sheet above, then paste the whole answer. Scores should look like 7/${rows[0][1]}.` : `Filled in ${filled} of ${rows.length} scores.` + (missed.length ? ` Not found: ${missed.join(", ")}.` : " Your total is at the bottom of the sheet.") + " AI scores can be wrong, so change any you disagree with.";
   };
   $("copyPrompt").onclick = async () => {
     const [, , , role, situation, tasks] = pages[code], live = form[0] === "role";
     const sheet = rubricText(form[2]);
-    const text = live ? `Act as a DECA judge for ${g.name}. You play the other person in this role-play.\n\nMy role: ${role}\nSituation: ${situation}\nPoints I must cover:\n${tasks.map((t, i) => `${i + 1}. ${t}`).join("\n")}\n\nGreet me in character and wait. Ask one question at a time. Ask at least two follow-up questions a real judge might ask. Do not help me while we are talking. When I say "score me", stop acting and grade me out of 100 with this sheet:\n${sheet}\n\nFor each line give the points, one reason with a quote from what I said, and one way to improve. Be strict. A first try usually lands between 50 and 75.`
-      : `Act as a strict DECA judge for ${g.name}. Grade my ${form[0] === "paper" ? "written entry" : g.written ? (g.deck ? "pitch deck" : "presentation") : "sales presentation"} out of 100 with this score sheet:\n${sheet}\n\nFor each line give the points, one reason that quotes my work, and one specific way to improve. Then list the three changes that would add the most points. Do not rewrite it for me. If something is missing, say so. Do not guess.${fileText ? `\n\nMy work:\n"""\n${fileText.slice(0, 60000)}\n"""` : g.written ? "\n\nMy file is attached." : "\n\nI will paste my script or notes next."}`;
+    const text = live ? `Act as a DECA judge for ${g.name}. You play the other person in this role-play.\n\nMy role: ${role}\nSituation: ${situation}\nPoints I must cover:\n${tasks.map((t, i) => `${i + 1}. ${t}`).join("\n")}\n\nGreet me in character and wait. Ask one question at a time. Ask at least two follow-up questions a real judge might ask. Do not help me while we are talking. When I say "score me", stop acting and grade me out of 100 with this sheet:\n${sheet}\n\nStart your grade with one line for each category, written exactly like this: 1. ${form[2][0][0]}: 7/${form[2][0][1]}\n\nThen, for each category, give one reason with a quote from what I said, and one way to improve. Be strict. A first try usually lands between 50 and 75.`
+      : `Act as a strict DECA judge for ${g.name}. Grade my ${form[0] === "paper" ? "written entry" : g.written ? (g.deck ? "pitch deck" : "presentation") : "sales presentation"} out of 100 with this score sheet:\n${sheet}\n\nStart your grade with one line for each category, written exactly like this: 1. ${form[2][0][0]}: 7/${form[2][0][1]}\n\nThen, for each category, give one reason that quotes my work, and one specific way to improve. Then list the three changes that would add the most points. Do not rewrite it for me. If something is missing, say so. Do not guess.${fileText ? `\n\nMy work:\n"""\n${fileText.slice(0, 60000)}\n"""` : g.written ? "\n\nMy file is attached." : "\n\nI will paste my script or notes next."}`;
     $("promptText").value = text;
-    try { await navigator.clipboard.writeText(text); $("copied").textContent = "Copied. Paste it into an AI chat."; }
+    try { await navigator.clipboard.writeText(text); $("copied").textContent = live || fileText || !g.written ? "Copied. Paste it into an AI chat." : "Copied without your file. Upload it in step 1 first, or attach it in the AI chat."; }
     catch (e) { $("promptText").hidden = false; $("promptText").select(); $("copied").textContent = "Copy the text below."; }
   };
 }
@@ -2290,11 +2336,11 @@ $("q").oninput = () => {
   };
   const isCode = ev => words.includes((ev[2] || "").toLowerCase());
   const has = (ev, w, loose) => { const t = plain(ev.join(" ") + (ev[2] && pages[ev[2]][5] ? " roleplay" : "")); return t.includes(root(w)) || (loose && t.split(" ").some(x => near(w, x))); };
-  let found = words.length ? events.filter(ev => isCode(ev) || words.every(w => has(ev, w))) : [];
-  if (words.length && !found.length) found = events.filter(ev => words.every(w => has(ev, w, true)));
+  let found = words.length ? deca.filter(ev => isCode(ev) || words.every(w => has(ev, w))) : [];
+  if (words.length && !found.length) found = deca.filter(ev => words.every(w => has(ev, w, true)));
   const exact = ev => words.every(w => plain(ev.join(" ")).split(" ").includes(w));
   found.sort((a, b) => isCode(b) - isCode(a) || exact(b) - exact(a) || (b[0] === "DECA") - (a[0] === "DECA") || a[1].length - b[1].length);
-  $("hits").innerHTML = found.slice(0, 6).map(([org, name, code]) => `<li style="--c:${(orgs.find(o => o[0] === org) || [0, "#A3AFA6"])[1]}"><a ${code ? `href="#event-${code}"` : ""}><b>${org}${code ? " · " + code : " · Coming soon"}</b>${name}</a></li>`).join("");
+  $("hits").innerHTML = found.slice(0, 6).map(([org, name, code]) => `<li><a href="#event-${code}"><b>${code}</b>${name}</a></li>`).join("");
   $("hits").hidden = !found.length;
   $("count").hidden = !words.length;
   $("count").textContent = found.length ? found.length > 6 ? `${found.length} found. Showing 6. Type more to narrow it down.` : `${found.length} found` : "No match yet.";
